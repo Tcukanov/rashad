@@ -5,6 +5,7 @@ import Reveal from "@/components/Reveal";
 import CtaBand from "@/components/sections/CtaBand";
 import DzenGrid from "@/components/sections/DzenGrid";
 import PageHead from "@/components/sections/PageHead";
+import Gifts from "@/components/sections/Gifts";
 import Process from "@/components/sections/Process";
 import { designPricePerM2 } from "@/lib/content";
 import { projects } from "@/lib/projects";
@@ -60,6 +61,8 @@ export default function RenovationPage() {
           </Reveal>
         </div>
       </section>
+
+      <Gifts />
 
       <Process />
 

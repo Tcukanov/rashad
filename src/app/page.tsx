@@ -3,6 +3,8 @@ import Link from "next/link";
 import ProjectIndex from "@/components/ProjectIndex";
 import Reveal from "@/components/Reveal";
 import CtaBand from "@/components/sections/CtaBand";
+import GiftBanner from "@/components/sections/GiftBanner";
+import Gifts from "@/components/sections/Gifts";
 import DzenGrid from "@/components/sections/DzenGrid";
 import Location from "@/components/sections/Location";
 import Services from "@/components/sections/Services";
@@ -53,6 +55,10 @@ export default function Home() {
       <Team compact>
         <div className="more"><Link href="/studio" className="btn">О студии <span className="arr">→</span></Link></div>
       </Team>
+
+      <GiftBanner />
+
+      <Gifts />
 
       <Services>
         <div className="more"><Link href="/services" className="btn">Услуги и этапы работы <span className="arr">→</span></Link></div>

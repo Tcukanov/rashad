@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { getGift, giftLabel, type Gift } from "@/lib/gifts";
 
 const SERVICES = ["Дизайн-проект", "Ремонт под ключ", "Дизайн + ремонт", "Комплектация", "Авторский надзор"];
 
@@ -11,6 +12,16 @@ export default function LeadForm() {
   const [service, setService] = useState<string>(SERVICES[2]);
   const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const [gift, setGift] = useState<Gift | undefined>();
+
+  // Подарок, выбранный в блоке «Какой подарок вы выберете?» (/contacts/?gift=…).
+  useEffect(() => {
+    const g = getGift(new URLSearchParams(window.location.search).get("gift"));
+    if (g) {
+      setGift(g);
+      setService("Дизайн + ремонт");
+    }
+  }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -27,6 +38,7 @@ export default function LeadForm() {
           message: fd.get("message"),
           company: fd.get("company"), // honeypot
           service,
+          gift: gift ? giftLabel(gift) : "",
           consent,
         }),
       });
@@ -41,7 +53,13 @@ export default function LeadForm() {
   }
 
   return (
-    <form className="form" onSubmit={onSubmit} noValidate={false}>
+    <form className="form" id="form" onSubmit={onSubmit} noValidate={false}>
+      {gift && (
+        <div className="gift-pick">
+          <span>Подарок: {giftLabel(gift)}</span>
+          <button type="button" onClick={() => setGift(undefined)}>убрать</button>
+        </div>
+      )}
       <div className="field">
         <span className="field__label" id="svc-label">Что вас интересует</span>
         <div className="chips" role="group" aria-labelledby="svc-label">
