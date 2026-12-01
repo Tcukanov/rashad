@@ -66,9 +66,9 @@ export default function DesignPage() {
       <Process />
 
       <DzenGrid
-        ids={["65e82d1a18fc0a21b241401d", "65df43fb78cfba76e1e41bfe", "65cdf83eb88df568a17e067c", "65e9a65ef0624d1b18fc55a1"]}
+        ids={["6b0838fc38801b1d7d94dd56", "6b0879406918c839a296970e", "6b08805938801b1d7d3f7bd4", "6b0882daf95c8c4cc4bb1daa"]}
         title={<>Дизайн <em>на видео</em></>}
-        text="Как мы делаем визуализации, за что платят дизайнеру и какие приёмы работают в квартире."
+        text="Идеи и приёмы, которые мы закладываем в дизайн-проекты: свет, потолки, ванная, техника."
       />
 
       <section className="section">

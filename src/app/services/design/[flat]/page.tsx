@@ -100,7 +100,7 @@ export default async function FlatPage({ params }: { params: Promise<{ flat: str
 
       <Process />
 
-      <DzenGrid ids={f.videos} title={<>Наши проекты <em>на видео</em></>} text="Обзоры готовых квартир и приёмы, которые мы используем в проектах." />
+      <DzenGrid ids={f.videos} title={<>Советы <em>на видео</em></>} text="Короткие советы: что заложить в проект, чтобы потом не переделывать." />
 
       <section className="section">
         <div className="wrap">

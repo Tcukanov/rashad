@@ -71,7 +71,7 @@ export default function ServiceLanding({
         </div>
       </section>
 
-      <DzenGrid ids={videos} title={<>Наши проекты <em>на видео</em></>} text="Обзоры готовых квартир и приёмы, которые мы используем на объектах." />
+      <DzenGrid ids={videos} title={<>Советы <em>на видео</em></>} text="Короткие советы о ремонте и интерьере от нашей студии." />
 
       <section className="section">
         <div className="wrap">

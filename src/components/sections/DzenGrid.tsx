@@ -3,13 +3,13 @@ import Reveal from "@/components/Reveal";
 import { dzenUrl, dzenVideos } from "@/lib/dzen";
 import { site } from "@/lib/site";
 
-// ids — показать только эти ролики (для страниц услуг); по умолчанию все из lib/dzen.ts.
+// ids — показать только эти ролики (для страниц услуг); по умолчанию первые 4 из lib/dzen.ts.
 export default function DzenGrid({
   ids,
   title = <>Смотрите нас <em>в Дзене</em></>,
-  text = "Короткие ролики со строек и из готовых квартир: обзоры, приёмы и разборы решений.",
+  text = "Короткие ролики о ремонте и интерьере: ошибки, идеи и приёмы, которые работают в квартире.",
 }: { ids?: string[]; title?: React.ReactNode; text?: string }) {
-  const videos = ids ? dzenVideos.filter((v) => ids.includes(v.id)) : dzenVideos;
+  const videos = ids ? dzenVideos.filter((v) => ids.includes(v.id)) : dzenVideos.slice(0, 4);
   return (
     <section className="section section--umber">
       <div className="wrap">
