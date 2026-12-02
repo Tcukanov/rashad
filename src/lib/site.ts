@@ -26,6 +26,7 @@ export const site = {
   socials: {
     vk: "https://vk.ru/elmiodesigncom",
     dzen: "https://dzen.ru/design_remont_msk",
+    youtube: "https://www.youtube.com/@elmiodesign",
   },
 
   // Оператор персональных данных и исполнитель услуг

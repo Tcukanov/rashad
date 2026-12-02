@@ -40,6 +40,7 @@ export default function Footer() {
             <ul>
               <li><a href={socials.vk} target="_blank" rel="noopener noreferrer">ВКонтакте</a></li>
               <li><a href={socials.dzen} target="_blank" rel="noopener noreferrer">Дзен</a></li>
+              <li><a href={socials.youtube} target="_blank" rel="noopener noreferrer">YouTube</a></li>
             </ul>
           </div>
           <div>

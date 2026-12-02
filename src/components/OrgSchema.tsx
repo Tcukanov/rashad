@@ -22,7 +22,7 @@ export default function OrgSchema() {
     },
     geo: { "@type": "GeoCoordinates", latitude: site.coords.lat, longitude: site.coords.lon },
     areaServed: { "@type": "City", name: "Москва" },
-    sameAs: [`https://yandex.ru/maps/org/${site.yandexOrgId}/`, site.socials.vk, site.socials.dzen],
+    sameAs: [`https://yandex.ru/maps/org/${site.yandexOrgId}/`, site.socials.vk, site.socials.dzen, site.socials.youtube],
   };
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }
