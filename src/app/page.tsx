@@ -56,9 +56,9 @@ export default function Home() {
         <div className="more"><Link href="/studio" className="btn">О студии <span className="arr">→</span></Link></div>
       </Team>
 
-      <GiftBanner />
-
       <Gifts />
+
+      <GiftBanner />
 
       <Services>
         <div className="more"><Link href="/services" className="btn">Услуги и этапы работы <span className="arr">→</span></Link></div>
