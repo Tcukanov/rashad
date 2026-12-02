@@ -10,6 +10,11 @@ const icons = {
     // круг с четырёхлучевой звездой, вырезанной через evenodd
     path: "M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm0 3.2c.1 4.9 3.9 8.7 8.8 8.8-4.9.1-8.7 3.9-8.8 8.8-.1-4.9-3.9-8.7-8.8-8.8 4.9-.1 8.7-3.9 8.8-8.8z",
   },
+  telegram: {
+    label: "Telegram",
+    // круг с вырезанным бумажным самолётиком (evenodd)
+    path: "M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.56 7.17-1.97 9.28c-.15.66-.54.82-1.09.51l-3-2.21-1.45 1.39c-.16.16-.3.3-.6.3l.21-3.05 5.56-5.02c.24-.21-.05-.33-.38-.12l-6.87 4.33-2.96-.92c-.64-.2-.66-.64.13-.95l11.57-4.46c.54-.2 1.01.13.85.92z",
+  },
   youtube: {
     label: "YouTube",
     // кнопка с вырезанным треугольником (evenodd)
@@ -18,7 +23,7 @@ const icons = {
 } as const;
 
 type Key = keyof typeof icons;
-const order: Key[] = ["vk", "dzen", "youtube"];
+const order: Key[] = ["vk", "telegram", "dzen", "youtube"];
 
 export default function SocialIcons({ className = "", tabIndex }: { className?: string; tabIndex?: number }) {
   return (
