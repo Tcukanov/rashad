@@ -5,6 +5,8 @@
 
 // Почта, куда приходят заявки: info@дизайниремонт.рф (ящик на Majordomo). Домен в punycode — так его понимает mail().
 const LEADS_TO = 'info@xn--80ahegecg0agdkv4a.xn--p1ai';
+// Отправитель писем: должен совпадать с «Почтовый адрес для отправки писем скриптами сайта» в панели Majordomo (Сайты → дизайниремонт.рф → Основные).
+const MAIL_FROM = 'noreply@xn--80ahegecg0agdkv4a.xn--p1ai';
 const CONSENT_VERSION = 'consent-2026-10-08';
 
 header('Content-Type: application/json; charset=utf-8');
@@ -79,8 +81,8 @@ if (LEADS_TO !== '') {
     'Согласие на обработку ПДн: да (' . CONSENT_VERSION . "), {$lead['at']}, IP $ip",
   ]);
   $subject = '=?UTF-8?B?' . base64_encode('Новая заявка: ' . ($lead['service'] ?: 'консультация')) . '?=';
-  $headers = "From: " . LEADS_TO . "\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: 8bit";
-  $mailed = @mail(LEADS_TO, $subject, $text, $headers);
+  $headers = "From: " . MAIL_FROM . "\r\nReply-To: " . LEADS_TO . "\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: 8bit";
+  $mailed = @mail(LEADS_TO, $subject, $text, $headers, '-f' . MAIL_FROM);
 }
 
 if (!$saved && !$mailed) reply(500, ['error' => 'Не удалось отправить заявку. Позвоните нам, пожалуйста.']);
