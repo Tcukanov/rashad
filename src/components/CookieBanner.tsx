@@ -77,7 +77,7 @@ export default function CookieBanner({ metrikaId }: { metrikaId: string }) {
         (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
         m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
         (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-        ym(${Number(metrikaId)}, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: false });
+        ym(${Number(metrikaId)}, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
       `}</Script>
     ) : null;
 
@@ -87,7 +87,7 @@ export default function CookieBanner({ metrikaId }: { metrikaId: string }) {
     <div className="cookie" role="dialog" aria-live="polite" aria-label="Использование cookie">
       <p>
         Мы используем обязательные cookie для работы сайта. С вашего согласия также подключим
-        Яндекс&nbsp;Метрику, чтобы понимать, какие разделы полезны. Подробнее в{" "}
+        Яндекс&nbsp;Метрику с Вебвизором, чтобы понимать, какие разделы полезны и где сайт неудобен. Подробнее в{" "}
         <Link href="/cookies">политике cookie</Link>.
       </p>
       <div className="cookie__btns">

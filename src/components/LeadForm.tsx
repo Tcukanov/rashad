@@ -87,25 +87,26 @@ export default function LeadForm() {
       </div>
       <div className="field">
         <label htmlFor="f-name">Имя</label>
-        <input id="f-name" name="name" required minLength={2} maxLength={80} autoComplete="given-name" />
+        <input className="ym-disable-keys ym-hide-content" id="f-name" name="name" required minLength={2} maxLength={80} autoComplete="given-name" />
       </div>
       <div className="field">
         <label htmlFor="f-phone">Телефон</label>
-        <input id="f-phone" name="phone" type="tel" required pattern="[\d\s()+\-]{10,20}" placeholder="+7" autoComplete="tel" />
+        <input className="ym-disable-keys ym-hide-content" id="f-phone" name="phone" type="tel" required pattern="[\d\s()+\-]{10,20}" placeholder="+7" autoComplete="tel" />
       </div>
       <div className="field">
         <label htmlFor="f-area">Площадь объекта, м²</label>
-        <input id="f-area" name="area" inputMode="numeric" maxLength={6} />
+        <input className="ym-disable-keys ym-hide-content" id="f-area" name="area" inputMode="numeric" maxLength={6} />
       </div>
       <div className="field">
         <label htmlFor="f-msg">Пара слов о задаче</label>
-        <textarea id="f-msg" name="message" maxLength={1500} placeholder="ЖК, сроки, пожелания по стилю" />
+        <textarea className="ym-disable-keys ym-hide-content" id="f-msg" name="message" maxLength={1500} placeholder="ЖК, сроки, пожелания по стилю" />
       </div>
       <div className="hp" aria-hidden>
         <label htmlFor="f-company">Компания</label>
         <input id="f-company" name="company" tabIndex={-1} autoComplete="off" />
       </div>
 
+      {/* Поля формы помечены ym-disable-keys и ym-hide-content: Вебвизор не записывает, что в них вводят. */}
       {/* Отдельное согласие (ст. 9 152-ФЗ в ред. с 01.09.2025): галочка не проставлена заранее */}
       <label className="check">
         <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} required />
