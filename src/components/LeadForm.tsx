@@ -2,9 +2,22 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { site } from "@/lib/site";
 import { getGift, giftLabel, type Gift } from "@/lib/gifts";
 
 const SERVICES = ["Дизайн-проект", "Ремонт под ключ", "Дизайн + ремонт", "Комплектация", "Авторский надзор"];
+
+// Хостинг иногда не принимает соединение: повторяем запрос при сетевой ошибке (не при ответе сервера с ошибкой).
+async function sendWithRetry(url: string, init: RequestInit, tries = 3): Promise<Response> {
+  for (let i = 1; ; i++) {
+    try {
+      return await fetch(url, { ...init, signal: AbortSignal.timeout(12000) });
+    } catch (e) {
+      if (i >= tries) throw e instanceof DOMException ? new TypeError("timeout") : e;
+      await new Promise((r) => setTimeout(r, 800 * i));
+    }
+  }
+}
 
 type Status = { kind: "idle" | "sending" | "ok" | "err"; text?: string };
 
@@ -28,7 +41,7 @@ export default function LeadForm() {
     const fd = new FormData(e.currentTarget);
     setStatus({ kind: "sending" });
     try {
-      const res = await fetch(process.env.NEXT_PUBLIC_LEAD_ENDPOINT ?? "/api/lead", {
+      const res = await sendWithRetry(process.env.NEXT_PUBLIC_LEAD_ENDPOINT ?? "/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -48,7 +61,9 @@ export default function LeadForm() {
       (e.target as HTMLFormElement).reset();
       setConsent(false);
     } catch (err) {
-      setStatus({ kind: "err", text: err instanceof Error ? err.message : "Ошибка отправки" });
+      // fetch бросает TypeError, если соединение не установилось: показываем понятный текст вместо «Load failed»
+      const text = err instanceof TypeError ? `Нет связи с сервером. Попробуйте ещё раз или позвоните: ${site.phone}` : err instanceof Error ? err.message : "Ошибка отправки";
+      setStatus({ kind: "err", text });
     }
   }
 
