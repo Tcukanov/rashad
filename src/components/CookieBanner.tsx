@@ -37,12 +37,12 @@ function subscribe(cb: () => void) {
   };
 }
 
-// Согласие на все cookie: по нему сразу грузятся виджеты Яндекса (карта, отзывы).
+// Виджеты Яндекса (карта, отзывы) грузятся сразу; не грузятся, только если посетитель выбрал «Только необходимые».
 export function useConsentAll() {
-  const all = () => {
-    try { return localStorage.getItem(KEY) === "all"; } catch { return false; }
+  const allowed = () => {
+    try { return localStorage.getItem(KEY) !== "necessary"; } catch { return true; }
   };
-  return useSyncExternalStore(subscribe, all, () => false);
+  return useSyncExternalStore(subscribe, allowed, () => false);
 }
 
 // Яндекс Метрика подключается ТОЛЬКО после согласия на аналитические cookie.
