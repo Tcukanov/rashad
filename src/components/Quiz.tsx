@@ -2,20 +2,17 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { designPricePerM2 } from "@/lib/content";
 import { ymGoal } from "@/lib/metrika";
 import { site } from "@/lib/site";
 import { readYclid } from "@/lib/yclid";
 
-// Калькулятор стоимости дизайн-проекта: 4 вопроса → ориентировочная цена → контакт.
+// Запись на бесплатную консультацию: 3 вопроса + площадь → контакт.
 const STEPS = [
   { key: "object", q: "Какой у вас объект?", a: ["Новостройка", "Вторичное жильё", "Загородный дом", "Апартаменты"] },
   { key: "scope", q: "Что нужно сделать?", a: ["Полный дизайн-проект", "Только планировка", "Дизайн-проект и авторский надзор", "Дизайн-проект и комплектация"] },
   { key: "when", q: "Когда планируете начать?", a: ["Как можно скорее", "В ближайшие 1–3 месяца", "Позже", "Ещё не получили ключи"] },
 ] as const;
 const CONTACT_WAYS = ["Звонок", "WhatsApp", "Telegram"];
-
-const rub = (n: number) => n.toLocaleString("ru-RU") + " ₽";
 
 async function send(body: unknown) {
   for (let i = 1; ; i++) {
@@ -97,7 +94,6 @@ export default function Quiz() {
         <div className="quiz__step">
           <label className="quiz__q" htmlFor="q-area">Площадь квартиры: <b>{area} м²</b></label>
           <input id="q-area" className="quiz__range" type="range" min={20} max={300} step={5} value={area} onChange={(e) => setArea(Number(e.target.value))} />
-          <p className="quiz__price">Ориентировочно от <b>{rub(area * designPricePerM2)}</b> <span>({rub(designPricePerM2)} за м²)</span></p>
           <button type="button" className="btn btn--solid" onClick={() => setStep((s) => s + 1)}>Записаться на консультацию <span className="arr">→</span></button>
         </div>
       )}
