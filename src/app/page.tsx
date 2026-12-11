@@ -32,7 +32,7 @@ export default function Home() {
             </p>
             <p className="hero__price"><b>от {designPricePerM2.toLocaleString("ru-RU")} ₽</b> за м²</p>
             <div className="hero__actions">
-              <a href="#calc-section" className="btn btn--solid">Рассчитать стоимость за 1 минуту <span className="arr">→</span></a>
+              <a href="#calc-section" className="btn btn--solid">Бесплатная консультация дизайнера <span className="arr">→</span></a>
               <Link href="/projects" className="btn">Смотреть работы</Link>
             </div>
             <div className="hero__trust">
@@ -52,25 +52,15 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="marquee" aria-hidden>
-        <div className="marquee__track">
-          {[...Array(2)].flatMap((_, k) =>
-            ["Дизайн-проект", "Планировка", "3D-визуализация", "Рабочие чертежи", "Комплектация", "Авторский надзор"].map((w) => (
-              <span key={w + k}>{w}</span>
-            )),
-          )}
-        </div>
-      </div>
-
       <section className="section" id="calc-section">
         <div className="wrap calc">
           <Reveal className="calc__text">
-            <span className="eyebrow">Калькулятор</span>
-            <h2 className="h-section">Сколько стоит <em>ваш проект</em></h2>
-            <p>Ответьте на четыре вопроса — покажем ориентировочную стоимость сразу, а точный расчёт дизайнер пришлёт в удобный мессенджер.</p>
+            <span className="eyebrow">Бесплатная консультация</span>
+            <h2 className="h-section">Обсудим ваш проект <em>бесплатно</em></h2>
+            <p>Ответьте на четыре вопроса — дизайнер подготовится к разговору: предложит идеи для вашей квартиры и назовёт точную стоимость проекта.</p>
             <ul>
-              <li>Без звонков, если вам удобнее переписка</li>
-              <li>Стоимость фиксируется в договоре</li>
+              <li>Звонок или переписка — как вам удобнее</li>
+              <li>Ориентировочная цена — сразу после ответов</li>
               <li>Ни к чему не обязывает</li>
             </ul>
           </Reveal>

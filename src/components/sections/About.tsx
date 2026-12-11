@@ -34,7 +34,6 @@ export default function About({ children }: { children?: React.ReactNode }) {
           <div className="facts">
             <div><b>10+</b><span>лет на рынке</span></div>
             <div><b>110+</b><span>проектов</span></div>
-            <div><b>5</b><span>этапов работы</span></div>
           </div>
           {children}
         </Reveal>

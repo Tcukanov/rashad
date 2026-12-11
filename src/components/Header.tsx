@@ -46,7 +46,7 @@ export default function Header() {
           <div className="header__cta">
             <SocialIcons className="header__socials" />
             <a className="header__phone" href={site.phoneHref}>{site.phone}</a>
-            <Link className="btn btn--solid" href="/#calc-section">Рассчитать стоимость</Link>
+            <Link className="btn btn--solid" href="/#calc-section">Бесплатная консультация</Link>
             <a className="header__call" href={site.phoneHref} aria-label={`Позвонить: ${site.phone}`}>
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden><path fill="currentColor" d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" /></svg>
               <span>Позвонить</span>
@@ -72,7 +72,7 @@ export default function Header() {
         <a href={site.phoneHref} className="muted" style={{ fontSize: 20 }} tabIndex={open ? 0 : -1}>{site.phone}</a>
         <a href={site.phone2Href} className="muted as-is" style={{ fontSize: 20 }} tabIndex={open ? 0 : -1}>{site.phone2Name} · {site.phone2}</a>
         <SocialIcons className="socials--lg" tabIndex={open ? 0 : -1} />
-        <Link className="btn btn--solid" href="/#calc-section" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>Рассчитать стоимость</Link>
+        <Link className="btn btn--solid" href="/#calc-section" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>Бесплатная консультация</Link>
       </div>
     </>
   );

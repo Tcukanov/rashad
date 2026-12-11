@@ -59,7 +59,7 @@ export default function Quiz() {
         phone: fd.get("phone"),
         area: String(area),
         service: answers.scope ?? "Дизайн-проект",
-        message: `Калькулятор: ${answers.object}; ${answers.scope}; старт — ${answers.when}; ${area} м²; связаться: ${way}`,
+        message: `Консультация (квиз): ${answers.object}; ${answers.scope}; старт — ${answers.when}; ${area} м²; связаться: ${way}`,
         company: fd.get("company"),
         gift: "",
         yclid: readYclid(),
@@ -98,14 +98,14 @@ export default function Quiz() {
           <label className="quiz__q" htmlFor="q-area">Площадь квартиры: <b>{area} м²</b></label>
           <input id="q-area" className="quiz__range" type="range" min={20} max={300} step={5} value={area} onChange={(e) => setArea(Number(e.target.value))} />
           <p className="quiz__price">Ориентировочно от <b>{rub(area * designPricePerM2)}</b> <span>({rub(designPricePerM2)} за м²)</span></p>
-          <button type="button" className="btn btn--solid" onClick={() => setStep((s) => s + 1)}>Получить точный расчёт <span className="arr">→</span></button>
+          <button type="button" className="btn btn--solid" onClick={() => setStep((s) => s + 1)}>Записаться на консультацию <span className="arr">→</span></button>
         </div>
       )}
 
       {step === STEPS.length + 1 && state !== "ok" && (
         <form className="quiz__step form" onSubmit={submit}>
-          <p className="quiz__q">Куда прислать расчёт?</p>
-          <p className="muted">Дизайнер посчитает точную стоимость для {area} м² и ответит в течение рабочего дня.</p>
+          <p className="quiz__q">Как с вами связаться?</p>
+          <p className="muted">Дизайнер свяжется в течение рабочего дня, чтобы договориться о бесплатной консультации.</p>
           <div className="chips" role="group" aria-label="Как с вами связаться">
             {CONTACT_WAYS.map((w) => (
               <button type="button" key={w} className="chip" aria-pressed={way === w} onClick={() => setWay(w)}>{w}</button>
@@ -131,7 +131,7 @@ export default function Quiz() {
           </label>
           <div>
             <button className="btn btn--solid" type="submit" disabled={!consent || state === "sending"}>
-              {state === "sending" ? "Отправляем…" : "Получить расчёт"} <span className="arr">→</span>
+              {state === "sending" ? "Отправляем…" : "Записаться на консультацию"} <span className="arr">→</span>
             </button>
           </div>
           {state === "err" && <p className="form__status form__status--err" role="alert">{err}</p>}
@@ -140,8 +140,8 @@ export default function Quiz() {
 
       {state === "ok" && (
         <div className="quiz__step">
-          <p className="quiz__q">Спасибо! Расчёт готовим</p>
-          <p className="muted">{site.designer} свяжется с вами в течение рабочего дня ({way.toLowerCase()}).</p>
+          <p className="quiz__q">Спасибо! Вы записаны</p>
+          <p className="muted">{site.designer} свяжется с вами в течение рабочего дня ({way.toLowerCase()}), чтобы договориться о времени консультации.</p>
         </div>
       )}
 
