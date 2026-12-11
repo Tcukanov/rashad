@@ -7,6 +7,7 @@ import { site } from "@/lib/site";
 import { readYclid } from "@/lib/yclid";
 
 // Запись на бесплатную консультацию: 3 вопроса + площадь → контакт.
+import QuizIcon from "@/components/QuizIcon";
 const STEPS = [
   { key: "object", q: "Какой у вас объект?", a: ["Новостройка", "Вторичное жильё", "Загородный дом", "Апартаменты"] },
   { key: "scope", q: "Что нужно сделать?", a: ["Полный дизайн-проект", "Только планировка", "Дизайн-проект и авторский надзор", "Дизайн-проект и комплектация"] },
@@ -83,7 +84,8 @@ export default function Quiz() {
           <div className="quiz__opts">
             {STEPS[step].a.map((v) => (
               <button type="button" key={v} className="quiz__opt" aria-pressed={answers[STEPS[step].key] === v} onClick={() => pick(STEPS[step].key, v)}>
-                {v}
+                <QuizIcon name={v} />
+                <span>{v}</span>
               </button>
             ))}
           </div>

@@ -642,3 +642,8 @@ body { font-size: 16.5px; letter-spacing: -0.005em; }
 @media (max-width: 760px) {
   .pgrid a:nth-child(n) { grid-column: span 12; grid-row: auto; aspect-ratio: 4 / 5; }
 }
+/* квиз: ответы с тонкими иконками */
+.quiz__opt { display: flex; align-items: center; gap: 16px; }
+.quiz__ico { flex: none; color: var(--sand); transition: color 0.3s; }
+.quiz__opt:hover .quiz__ico, .quiz__opt[aria-pressed="true"] .quiz__ico { color: var(--linen); }
+.quiz__opt:hover, .quiz__opt[aria-pressed="true"] { background: rgba(230, 217, 195, 0.05); }
