@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import ProjectIndex from "@/components/ProjectIndex";
+import ProjectGrid from "@/components/ProjectGrid";
 import Reveal from "@/components/Reveal";
 import CtaBand from "@/components/sections/CtaBand";
 import DzenGrid from "@/components/sections/DzenGrid";
@@ -31,7 +31,7 @@ const examples = (
 export default function DesignPage() {
   return (
     <>
-      <PageHead
+      <PageHead image={{ src: "/works/serdce-stolicy/26.webp", w: 1024, h: 1280, alt: "Кухня-гостиная в ЖК «Сердце Столицы» — проект студии" }}
         eyebrow="Дизайн-проект"
         h1="Дизайн-проект квартиры в Москве"
         title={<>От {price} ₽ <em>за м²</em></>}
@@ -80,7 +80,7 @@ export default function DesignPage() {
             </div>
             <p>Дизайн-проекты квартир в жилых комплексах Москвы.</p>
           </Reveal>
-          <ProjectIndex projects={projects.slice(0, 5)} />
+          <ProjectGrid projects={projects.slice(0, 5)} />
           <div className="more"><Link href="/projects" className="btn">Все проекты <span className="arr">→</span></Link></div>
         </div>
       </section>

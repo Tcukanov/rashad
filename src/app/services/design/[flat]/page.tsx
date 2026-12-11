@@ -1,7 +1,8 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import ProjectIndex from "@/components/ProjectIndex";
+import ProjectGrid from "@/components/ProjectGrid";
 import Reveal from "@/components/Reveal";
 import CtaBand from "@/components/sections/CtaBand";
 import DzenGrid from "@/components/sections/DzenGrid";
@@ -40,15 +41,25 @@ export default async function FlatPage({ params }: { params: Promise<{ flat: str
     [`${f.short} квартира`, `/services/design/${f.slug}/`],
   ];
 
+  const pr = projects[(flats.findIndex((x) => x.slug === f.slug) + 1) % projects.length];
+  const cover = pr.cover;
+
   return (
     <>
-      <section className="phero wrap">
-        <nav className="phero__back crumbs" aria-label="Навигационная цепочка">
-          <Link href="/">Главная</Link> / <Link href="/services/design">Дизайн-проект</Link> / <span>{f.short} квартира</span>
-        </nav>
-        <h1 className="eyebrow">Дизайн-проект {f.name} квартиры в Москве</h1>
-        <p className="h-display">От {price} ₽ <em>за м²</em></p>
-        <p className="phero__lead">{f.lead}</p>
+      <section className="phero phero--img">
+        <div className="wrap phero__split">
+          <div className="phero__text">
+            <nav className="phero__back crumbs" aria-label="Навигационная цепочка">
+              <Link href="/">Главная</Link> / <Link href="/services/design">Дизайн-проект</Link> / <span>{f.short} квартира</span>
+            </nav>
+            <h1 className="eyebrow" style={{ marginTop: 24 }}>Дизайн-проект {f.name} квартиры в Москве</h1>
+            <p className="h-display">От {price} ₽ за м²</p>
+            <p className="phero__lead">{f.lead}</p>
+          </div>
+          <div className="phero__pic">
+            <Image src={cover.src} alt={`${pr.title}: ${cover.room ?? "интерьер"}`} width={cover.w} height={cover.h} priority sizes="(max-width: 900px) 100vw, 45vw" />
+          </div>
+        </div>
       </section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema(crumbs)) }} />
       <script
@@ -111,7 +122,7 @@ export default async function FlatPage({ params }: { params: Promise<{ flat: str
             </div>
             <p>Дизайн-проекты квартир в жилых комплексах Москвы.</p>
           </Reveal>
-          <ProjectIndex projects={projects.slice(0, 5)} />
+          <ProjectGrid projects={projects.slice(0, 5)} />
           <div className="more"><Link href="/projects" className="btn">Все проекты <span className="arr">→</span></Link></div>
         </div>
       </section>

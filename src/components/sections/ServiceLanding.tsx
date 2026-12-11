@@ -1,5 +1,5 @@
 import Link from "next/link";
-import ProjectIndex from "@/components/ProjectIndex";
+import ProjectGrid from "@/components/ProjectGrid";
 import Reveal from "@/components/Reveal";
 import CtaBand from "@/components/sections/CtaBand";
 import DzenGrid from "@/components/sections/DzenGrid";
@@ -9,8 +9,9 @@ import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
 
 // Страница услуги с ценой «по договору»: надзор, комплектация.
 export default function ServiceLanding({
-  path, crumb, h1, title, lead, included, why, cost, videos, cta,
+  path, crumb, h1, title, lead, included, why, cost, videos, cta, image,
 }: {
+  image?: { src: string; w: number; h: number; alt: string };
   path: string;
   crumb: string;
   h1: string;
@@ -25,7 +26,7 @@ export default function ServiceLanding({
   const crumbs: [string, string][] = [["Главная", "/"], ["Услуги", "/services/"], [crumb, `${path}/`]];
   return (
     <>
-      <PageHead eyebrow={crumb} h1={h1} title={title} lead={lead} />
+      <PageHead eyebrow={crumb} h1={h1} title={title} lead={lead} image={image} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema(crumbs)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema(crumb, crumb)) }} />
 
@@ -82,7 +83,7 @@ export default function ServiceLanding({
             </div>
             <p>Квартиры в жилых комплексах Москвы.</p>
           </Reveal>
-          <ProjectIndex projects={projects.slice(0, 5)} />
+          <ProjectGrid projects={projects.slice(0, 5)} />
           <div className="more"><Link href="/projects" className="btn">Все проекты <span className="arr">→</span></Link></div>
         </div>
       </section>

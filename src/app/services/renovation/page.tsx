@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import ProjectIndex from "@/components/ProjectIndex";
+import ProjectGrid from "@/components/ProjectGrid";
 import Reveal from "@/components/Reveal";
 import CtaBand from "@/components/sections/CtaBand";
 import DzenGrid from "@/components/sections/DzenGrid";
@@ -30,7 +30,7 @@ const included = [
 export default function RenovationPage() {
   return (
     <>
-      <PageHead
+      <PageHead image={{ src: "/works/arhitektor/19.webp", w: 1036, h: 1280, alt: "Спальня — проект студии" }}
         eyebrow="Ремонт под ключ"
         h1="Ремонт квартир под ключ в Москве"
         title={<>От демонтажа <em>до клининга</em></>}
@@ -81,7 +81,7 @@ export default function RenovationPage() {
             </div>
             <p>Квартиры в жилых комплексах Москвы.</p>
           </Reveal>
-          <ProjectIndex projects={projects.slice(0, 5)} />
+          <ProjectGrid projects={projects.slice(0, 5)} />
           <div className="more"><Link href="/projects" className="btn">Все проекты <span className="arr">→</span></Link></div>
         </div>
       </section>

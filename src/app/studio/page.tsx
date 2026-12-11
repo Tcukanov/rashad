@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function StudioPage() {
   return (
     <>
-      <PageHead eyebrow="Студия" h1="Студия дизайна интерьера и ремонта в Москве" title={<>Дизайн, который <em>доводим до ремонта</em></>} />
+      <PageHead image={{ src: "/works/serdce-stolicy-2/18.webp", w: 1024, h: 1280, alt: "Гостиная в ЖК «Сердце Столицы» II — проект студии" }} eyebrow="Студия" h1="Студия дизайна интерьера и ремонта в Москве" title={<>Дизайн, который <em>доводим до ремонта</em></>} />
       <About />
       <Team />
       <Principles />

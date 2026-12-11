@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <PageHead
+      <PageHead image={{ src: "/works/foriver/01.webp", w: 1036, h: 1280, alt: "Гостиная в ЖК «Foriver» — проект студии" }}
         eyebrow="Услуги"
         h1="Дизайн-проект и ремонт квартир под ключ в Москве"
         title={<>От идеи <em>до ключей</em></>}

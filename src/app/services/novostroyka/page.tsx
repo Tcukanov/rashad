@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import ProjectIndex from "@/components/ProjectIndex";
+import ProjectGrid from "@/components/ProjectGrid";
 import Reveal from "@/components/Reveal";
 import CtaBand from "@/components/sections/CtaBand";
 import DzenGrid from "@/components/sections/DzenGrid";
@@ -27,7 +27,7 @@ const path = [
 export default function NovostroykaPage() {
   return (
     <>
-      <PageHead
+      <PageHead image={{ src: "/works/beregovoy/19.webp", w: 1011, h: 1280, alt: "Гостиная в ЖК «Береговой» — проект студии" }}
         eyebrow="Новостройки"
         h1="Дизайн и ремонт квартиры в новостройке в Москве"
         title={<>От бетона <em>до ключей</em></>}
@@ -69,7 +69,7 @@ export default function NovostroykaPage() {
             </div>
             <p>Проекты квартир в жилых комплексах Москвы.</p>
           </Reveal>
-          <ProjectIndex projects={projects} />
+          <ProjectGrid projects={projects} />
         </div>
       </section>
 

@@ -621,3 +621,24 @@ body { font-size: 16.5px; letter-spacing: -0.005em; }
 .offer__timer { border-color: var(--line); background: var(--espresso); }
 .offer__price s { color: var(--stone); }
 @media (max-width: 900px) { .hero--full .hero__shade { background: linear-gradient(180deg, rgba(26,23,20,0.6) 0%, rgba(26,23,20,0.45) 35%, rgba(26,23,20,0.92) 75%); } }
+
+/* шапки внутренних страниц: текст слева, фото проекта справа */
+.phero--img { padding: 0; }
+.phero__split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 5vw, 80px); align-items: end; padding-top: 140px; padding-bottom: clamp(48px, 6vw, 88px); }
+.phero__text { padding-bottom: 8px; }
+.phero__pic { position: relative; aspect-ratio: 4 / 5; max-height: 72vh; overflow: hidden; background: var(--walnut); }
+.phero__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: heroin 1.6s var(--ease) both; }
+.phero__back, .phero__meta span { font-size: 13px; }
+@media (max-width: 900px) {
+  .phero__split { grid-template-columns: 1fr; padding-top: 110px; }
+  .phero__pic { aspect-ratio: 4 / 3; max-height: none; }
+}
+/* сетка проектов: узор повторяется каждые 5 карточек */
+.pgrid a:nth-child(5n+1) { grid-column: span 8; grid-row: span 2; aspect-ratio: auto; }
+.pgrid a:nth-child(5n+2), .pgrid a:nth-child(5n+3) { grid-column: span 4; grid-row: auto; aspect-ratio: 4 / 5; }
+.pgrid a:nth-child(5n+4), .pgrid a:nth-child(5n) { grid-column: span 6; grid-row: auto; aspect-ratio: 3 / 2; }
+.pgrid a:nth-child(10n+6) { grid-column: 5 / span 8; }
+.pgrid a:nth-child(10n+7), .pgrid a:nth-child(10n+8) { grid-column: 1 / span 4; }
+@media (max-width: 760px) {
+  .pgrid a:nth-child(n) { grid-column: span 12; grid-row: auto; aspect-ratio: 4 / 5; }
+}

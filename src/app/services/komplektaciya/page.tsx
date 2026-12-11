@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 export default function KomplektaciyaPage() {
   return (
     <ServiceLanding
+      image={{ src: "/works/metropoliya/09.webp", w: 720, h: 1280, alt: "Кухня в ЖК «Метрополия» — проект студии" }}
       path="/services/komplektaciya"
       crumb="Комплектация"
       h1="Комплектация интерьера квартиры в Москве"

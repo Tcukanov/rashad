@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import ProjectIndex from "@/components/ProjectIndex";
+import ProjectGrid from "@/components/ProjectGrid";
 import CtaBand from "@/components/sections/CtaBand";
 import PageHead from "@/components/sections/PageHead";
 import { projects } from "@/lib/projects";
@@ -27,7 +27,7 @@ export default function ProjectsPage() {
         lead="Квартиры в московских жилых комплексах. Откройте проект, чтобы увидеть все визуализации."
       />
       <section className="wrap" style={{ paddingBottom: "clamp(80px, 10vw, 140px)" }}>
-        <ProjectIndex projects={projects} />
+        <ProjectGrid projects={projects} />
         <div className="mosaic">
           {mosaic.map((m) => (
             <Link key={m.src} href={`/projects/${m.pr.slug}`}>

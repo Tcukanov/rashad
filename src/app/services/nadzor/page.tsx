@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 export default function NadzorPage() {
   return (
     <ServiceLanding
+      image={{ src: "/works/foriver-2/31.webp", w: 937, h: 1280, alt: "Спальня в ЖК «Foriver» II — проект студии" }}
       path="/services/nadzor"
       crumb="Авторский надзор"
       h1="Авторский надзор за ремонтом квартиры в Москве"
