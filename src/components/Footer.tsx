@@ -18,7 +18,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="muted" style={{ marginTop: 20, maxWidth: 300 }}>
-              Дизайн и Ремонт студия: дизайн интерьера и ремонт под ключ. {site.city}.
+              Дизайн и Ремонт студия: дизайн интерьера квартир и домов. {site.city}.
             </p>
           </div>
           <div>
@@ -27,8 +27,6 @@ export default function Footer() {
               <li><Link href="/studio">Студия</Link></li>
               <li><Link href="/services">Услуги</Link></li>
               <li><Link href="/services/design">Дизайн-проект</Link></li>
-              <li><Link href="/services/renovation">Ремонт под ключ</Link></li>
-              <li><Link href="/services/novostroyka">Ремонт в новостройке</Link></li>
               <li><Link href="/services/komplektaciya">Комплектация</Link></li>
               <li><Link href="/services/nadzor">Авторский надзор</Link></li>
               <li><Link href="/projects">Проекты</Link></li>

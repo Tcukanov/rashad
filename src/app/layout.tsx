@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope } from "next/font/google";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -11,16 +11,18 @@ import { site } from "@/lib/site";
 // браузер посетителя не обращается к серверам Google.
 // Референс (inkbureau.ru) использует Gilroy — шрифт платный. Manrope — близкий бесплатный аналог с кириллицей.
 // Если студия купит лицензию Gilroy: положить woff2 в src/fonts и заменить на next/font/local с той же переменной --font-main.
+// Заголовки — антиква Cormorant Garamond (кириллица), текст — Manrope.
+const serif = Cormorant_Garamond({ subsets: ["latin", "cyrillic"], weight: ["400", "500"], style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
 const main = Manrope({ subsets: ["latin", "cyrillic"], weight: ["400", "500", "600"], variable: "--font-main", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Дизайн интерьера и ремонт квартир под ключ в Москве | Дизайн и Ремонт студия",
+    default: "Дизайн-проект квартиры в Москве от 3 000 ₽ за м² | Дизайн и Ремонт студия",
     template: "%s | Дизайн и Ремонт студия",
   },
   description:
-    "Дизайн интерьера и ремонт квартир под ключ в Москве: дизайн-проект с 3D-визуализацией от 3 000 ₽ за м², ремонт, комплектация и авторский надзор. Офис на Огородном проезде.",
+    "Дизайн интерьера квартир в Москве: дизайн-проект с планировкой, 3D-визуализацией и рабочими чертежами от 3 000 ₽ за м², комплектация и авторский надзор. Рейтинг 5,0 на Яндекс Картах.",
   // каждая страница ссылается на свой адрес на основном домене
   alternates: { canonical: "./" },
   // копия на *.vercel.app не должна попадать в поиск
@@ -33,11 +35,11 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#F6F3EE" };
+export const viewport: Viewport = { themeColor: "#121110" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className={main.variable}>
+    <html lang="ru" className={`${main.variable} ${serif.variable}`}>
       <body>
         <Header />
         <main>{children}</main>

@@ -42,8 +42,8 @@ export default function ServiceLanding({
             <div className="about__body">
               <p>{cost}</p>
               <p>
-                Ремонт под ключ уже включает комплектацию и авторский надзор.{" "}
-                <Link href="/services/renovation" className="link">Подробнее о ремонте →</Link>
+                Чаще всего услугу заказывают вместе с дизайн-проектом.{" "}
+                <Link href="/services/design" className="link">О дизайн-проекте →</Link>
               </p>
             </div>
             <div className="more"><Link href="/contacts" className="btn btn--solid">Узнать стоимость <span className="arr">→</span></Link></div>

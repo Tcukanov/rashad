@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ProjectIndex from "@/components/ProjectIndex";
+import Quiz from "@/components/Quiz";
 import Reveal from "@/components/Reveal";
 import CtaBand from "@/components/sections/CtaBand";
 import GiftBanner from "@/components/sections/GiftBanner";
@@ -10,27 +11,36 @@ import Location from "@/components/sections/Location";
 import Services from "@/components/sections/Services";
 import Team from "@/components/sections/Team";
 import { projects } from "@/lib/projects";
+import { designPricePerM2 } from "@/lib/content";
+import { site } from "@/lib/site";
 
 export default function Home() {
   return (
     <>
       <section className="hero">
-        <span className="hero__mark" aria-hidden>дизайн и ремонт.</span>
+        <span className="hero__mark" aria-hidden>интерьер.</span>
         <div className="wrap hero__grid">
           <div className="hero__text">
-            <h1 className="eyebrow">Дизайн интерьера и ремонт квартир под ключ в Москве</h1>
+            <h1 className="eyebrow">Дизайн-проект квартиры в Москве</h1>
             <p className="h-display hero__title">
               <span><i>Интерьеры,</i></span>
               <span><i>в которых</i></span>
               <span><i><em>тихо и тепло</em></i></span>
             </p>
             <p className="hero__lead">
-              Проектируем и ремонтируем квартиры под ключ. Дерево, камень, свет и ничего лишнего:
-              дом, в который хочется возвращаться.
+              Планировка, 3D-визуализация каждой комнаты и рабочие чертежи, по которым строители работают без догадок.
             </p>
+            <p className="hero__price"><b>от {designPricePerM2.toLocaleString("ru-RU")} ₽</b> за м²</p>
             <div className="hero__actions">
-              <Link href="/contacts" className="btn btn--solid">Рассчитать проект <span className="arr">→</span></Link>
+              <a href="#calc-section" className="btn btn--solid">Рассчитать стоимость за 1 минуту <span className="arr">→</span></a>
               <Link href="/projects" className="btn">Смотреть работы</Link>
+            </div>
+            <div className="hero__trust">
+              <a href={`https://yandex.ru/maps/org/dizayn_i_remont_msk/${site.yandexOrgId}/reviews/`} target="_blank" rel="noopener noreferrer">
+                <b>5,0<span className="star">★</span></b><span>53 оценки на Яндекс Картах</span>
+              </a>
+              <div><b>110+</b><span>проектов</span></div>
+              <div><b>10+</b><span>лет на рынке</span></div>
             </div>
           </div>
           <div className="hero__media">
@@ -45,12 +55,28 @@ export default function Home() {
       <div className="marquee" aria-hidden>
         <div className="marquee__track">
           {[...Array(2)].flatMap((_, k) =>
-            ["Дизайн-проект", "Ремонт под ключ", "Комплектация", "Авторский надзор", "Визуализация", "Рабочие чертежи"].map((w) => (
+            ["Дизайн-проект", "Планировка", "3D-визуализация", "Рабочие чертежи", "Комплектация", "Авторский надзор"].map((w) => (
               <span key={w + k}>{w}</span>
             )),
           )}
         </div>
       </div>
+
+      <section className="section" id="calc-section">
+        <div className="wrap calc">
+          <Reveal className="calc__text">
+            <span className="eyebrow">Калькулятор</span>
+            <h2 className="h-section">Сколько стоит <em>ваш проект</em></h2>
+            <p>Ответьте на четыре вопроса — покажем ориентировочную стоимость сразу, а точный расчёт дизайнер пришлёт в удобный мессенджер.</p>
+            <ul>
+              <li>Без звонков, если вам удобнее переписка</li>
+              <li>Стоимость фиксируется в договоре</li>
+              <li>Ни к чему не обязывает</li>
+            </ul>
+          </Reveal>
+          <Quiz />
+        </div>
+      </section>
 
       <Team compact>
         <div className="more"><Link href="/studio" className="btn">О студии <span className="arr">→</span></Link></div>

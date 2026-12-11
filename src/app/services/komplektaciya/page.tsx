@@ -14,10 +14,10 @@ export default function KomplektaciyaPage() {
       crumb="Комплектация"
       h1="Комплектация интерьера квартиры в Москве"
       title={<>Отделка, мебель, <em>свет и сантехника</em></>}
-      lead={services[2].p}
+      lead={services.find((s) => s.slug === "procurement")!.p}
       included={[
         "Подбор отделки, мебели, света и сантехники по проекту",
-        ...services[2].li,
+        ...services.find((s) => s.slug === "procurement")!.li,
         "Контроль сроков поставки под график ремонта",
       ]}
       why={[

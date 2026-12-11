@@ -10,11 +10,11 @@ export default function Services({ head = true, children }: { head?: boolean; ch
           <Reveal className="section__head">
             <div>
               <span className="eyebrow">Услуги</span>
-              <h2 className="h-section">От идеи до <em>ключей</em></h2>
+              <h2 className="h-section">Дизайн, который <em>доводим до жизни</em></h2>
             </div>
             <p>
-              Можно заказать только дизайн-проект или доверить нам весь путь. Дизайн-проект — от 3 000 ₽
-              за м², ремонт, комплектация и надзор — по договору после замера.
+              Главное — дизайн-проект от 3 000 ₽ за м². Комплектацию и авторский надзор можно добавить,
+              чтобы интерьер в жизни совпал с визуализацией.
             </p>
           </Reveal>
         )}

@@ -2,7 +2,7 @@ import { site } from "@/lib/site";
 
 // Цели Метрики. Срабатывают, только если посетитель согласился на аналитику (иначе ym нет).
 // Те же идентификаторы нужно завести в Метрике: Цели → «JavaScript-событие».
-export type Goal = "lead_form" | "phone_click" | "telegram_click" | "email_click" | "gift_cta";
+export type Goal = "quiz_start" | "lead_form" | "phone_click" | "telegram_click" | "email_click" | "gift_cta";
 
 export function ymGoal(goal: Goal, params?: Record<string, unknown>) {
   const ym = (window as unknown as { ym?: (...a: unknown[]) => void }).ym;

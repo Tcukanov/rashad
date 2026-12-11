@@ -7,7 +7,7 @@ import { readYclid } from "@/lib/yclid";
 import { site } from "@/lib/site";
 import { getGift, giftLabel, type Gift } from "@/lib/gifts";
 
-const SERVICES = ["Дизайн-проект", "Ремонт под ключ", "Дизайн + ремонт", "Комплектация", "Авторский надзор"];
+const SERVICES = ["Дизайн-проект", "Дизайн + авторский надзор", "Комплектация", "Авторский надзор"];
 
 // Хостинг иногда не принимает соединение: повторяем запрос при сетевой ошибке (не при ответе сервера с ошибкой).
 async function sendWithRetry(url: string, init: RequestInit, tries = 3): Promise<Response> {
@@ -24,7 +24,7 @@ async function sendWithRetry(url: string, init: RequestInit, tries = 3): Promise
 type Status = { kind: "idle" | "sending" | "ok" | "err"; text?: string };
 
 export default function LeadForm() {
-  const [service, setService] = useState<string>(SERVICES[2]);
+  const [service, setService] = useState<string>(SERVICES[0]);
   const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [gift, setGift] = useState<Gift | undefined>();
@@ -34,7 +34,7 @@ export default function LeadForm() {
     const g = getGift(new URLSearchParams(window.location.search).get("gift"));
     if (g) {
       setGift(g);
-      setService("Дизайн + ремонт");
+      setService("Дизайн-проект");
     }
   }, []);
 
