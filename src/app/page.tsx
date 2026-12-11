@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import ProjectIndex from "@/components/ProjectIndex";
+import ProjectGrid from "@/components/ProjectGrid";
 import Quiz from "@/components/Quiz";
 import Reveal from "@/components/Reveal";
 import CtaBand from "@/components/sections/CtaBand";
@@ -16,10 +16,11 @@ import { site } from "@/lib/site";
 export default function Home() {
   return (
     <>
-      <section className="hero">
-        <div className="wrap hero__grid">
+      <section className="hero hero--full">
+        <Image className="hero__bg" src="/hero.webp" alt="Гостиная с кухней-столовой — проект студии" width={1603} height={2000} priority sizes="100vw" />
+        <div className="hero__shade" aria-hidden />
+        <div className="wrap hero__content">
           <div className="hero__text">
-            <span className="eyebrow">Студия дизайна интерьеров · Москва</span>
             <h1 className="hero__h1">Дизайн-проект квартиры в&nbsp;Москве</h1>
             <p className="hero__lead">
               Планировка, 3D-визуализация каждой комнаты и рабочие чертежи. Ведём проект до готового интерьера:
@@ -30,19 +31,13 @@ export default function Home() {
               <a href="#calc-section" className="btn btn--solid">Бесплатная консультация дизайнера <span className="arr">→</span></a>
               <Link href="/projects" className="btn">Смотреть работы</Link>
             </div>
-            <div className="hero__trust">
-              <a href={`https://yandex.ru/maps/org/dizayn_i_remont_msk/${site.yandexOrgId}/reviews/`} target="_blank" rel="noopener noreferrer">
-                <b>5,0<span className="star">★</span></b><span>53 оценки на Яндекс Картах</span>
-              </a>
-              <div><b>110+</b><span>проектов</span></div>
-              <div><b>10+</b><span>лет на рынке</span></div>
-            </div>
           </div>
-          <div className="hero__media">
-            <div className="hero__frame" aria-hidden />
-            <div className="hero__img">
-              <Image src="/hero.webp" alt="Гостиная с кухней-столовой" width={1603} height={2000} priority sizes="(max-width: 900px) 100vw, 45vw" />
-            </div>
+          <div className="hero__trust">
+            <a href={`https://yandex.ru/maps/org/dizayn_i_remont_msk/${site.yandexOrgId}/reviews/`} target="_blank" rel="noopener noreferrer">
+              <b>5,0<span className="star">★</span></b><span>53 оценки на Яндекс Картах</span>
+            </a>
+            <div><b>110+</b><span>проектов</span></div>
+            <div><b>10+</b><span>лет на рынке</span></div>
           </div>
         </div>
       </section>
@@ -51,7 +46,7 @@ export default function Home() {
         <div className="wrap calc">
           <Reveal className="calc__text">
             <span className="eyebrow">Бесплатная консультация</span>
-            <h2 className="h-section">Обсудим ваш проект <em>бесплатно</em></h2>
+            <h2 className="h-section">Обсудим ваш проект бесплатно</h2>
             <p>Ответьте на четыре вопроса — дизайнер подготовится к разговору: предложит идеи для вашей квартиры и назовёт точную стоимость проекта.</p>
             <ul>
               <li>Звонок или переписка — как вам удобнее</li>
@@ -78,11 +73,11 @@ export default function Home() {
           <Reveal className="section__head">
             <div>
               <span className="eyebrow">Портфолио</span>
-              <h2 className="h-section">Избранные <em>проекты</em></h2>
+              <h2 className="h-section">Избранные проекты</h2>
             </div>
             <p>Квартиры в московских жилых комплексах. Откройте проект, чтобы увидеть все визуализации.</p>
           </Reveal>
-          <ProjectIndex projects={projects.slice(0, 5)} />
+          <ProjectGrid projects={projects.slice(0, 5)} />
           <div className="more"><Link href="/projects" className="btn">Все проекты <span className="arr">→</span></Link></div>
         </div>
       </section>

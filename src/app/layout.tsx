@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Manrope, Tenor_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -11,8 +11,8 @@ import { site } from "@/lib/site";
 // браузер посетителя не обращается к серверам Google.
 // Референс (inkbureau.ru) использует Gilroy — шрифт платный. Manrope — близкий бесплатный аналог с кириллицей.
 // Если студия купит лицензию Gilroy: положить woff2 в src/fonts и заменить на next/font/local с той же переменной --font-main.
-// Заголовки — антиква Cormorant Garamond (кириллица), текст — Manrope.
-const serif = Cormorant_Garamond({ subsets: ["latin", "cyrillic"], weight: ["400", "500"], style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
+// Заголовки — Tenor Sans (кириллица), текст — Manrope. См. DESIGN.md.
+const serif = Tenor_Sans({ subsets: ["latin", "cyrillic"], weight: "400", variable: "--font-serif", display: "swap" });
 const main = Manrope({ subsets: ["latin", "cyrillic"], weight: ["400", "500", "600"], variable: "--font-main", display: "swap" });
 
 export const metadata: Metadata = {
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#121110" };
+export const viewport: Viewport = { themeColor: "#1A1714" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
