@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { ymGoal } from "@/lib/metrika";
 import { site } from "@/lib/site";
 import { getGift, giftLabel, type Gift } from "@/lib/gifts";
 
@@ -57,6 +58,7 @@ export default function LeadForm() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Не удалось отправить заявку");
+      ymGoal("lead_form", { service, gift: gift?.id ?? "" });
       setStatus({ kind: "ok", text: "Спасибо! Руслан свяжется с вами в течение рабочего дня." });
       (e.target as HTMLFormElement).reset();
       setConsent(false);

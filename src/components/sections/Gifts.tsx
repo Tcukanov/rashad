@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import Reveal from "@/components/Reveal";
 import { gifts, giftTerms, type Gift } from "@/lib/gifts";
+import { ymGoal } from "@/lib/metrika";
 
 const rub = (n: number) => `${n.toLocaleString("ru-RU")} ₽`;
 
@@ -54,7 +55,7 @@ export default function Gifts() {
               </button>
             ))}
           </div>
-          <Link href={`/contacts/?gift=${gift.id}#form`} className="btn btn--solid gifts__cta">
+          <Link href={`/contacts/?gift=${gift.id}#form`} className="btn btn--solid gifts__cta" onClick={() => ymGoal("gift_cta", { gift: gift.id })}>
             Забронировать подарок на {rub(gift.amount)} <span className="arr">→</span>
           </Link>
           <p className="muted gifts__terms">{giftTerms}</p>

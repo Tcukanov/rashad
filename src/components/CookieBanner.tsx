@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { goalForLink, ymGoal } from "@/lib/metrika";
 
 const KEY = "elmio-cookie-consent"; // "all" | "necessary"
 
@@ -71,6 +72,17 @@ export default function CookieBanner({ metrikaId }: { metrikaId: string }) {
     const ym = (window as unknown as { ym?: (...a: unknown[]) => void }).ym;
     ym?.(Number(metrikaId), "hit", window.location.href, { referer: window.location.origin + prev });
   }, [pathname, metrikaId]);
+  // Цели: клик по телефону, почте, Telegram — где бы ни была ссылка.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.("a[href]");
+      const goal = a && goalForLink(a.getAttribute("href") ?? "");
+      if (goal) ymGoal(goal);
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
+
   const metrika =
     (effective === "all" || choice === "all") && metrikaId ? (
       <Script id="ym-init" strategy="afterInteractive">{`
