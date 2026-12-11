@@ -4,33 +4,28 @@ import ProjectIndex from "@/components/ProjectIndex";
 import Quiz from "@/components/Quiz";
 import Reveal from "@/components/Reveal";
 import CtaBand from "@/components/sections/CtaBand";
-import GiftBanner from "@/components/sections/GiftBanner";
-import Gifts from "@/components/sections/Gifts";
+import NewYearOffer from "@/components/sections/NewYearOffer";
+import PromoPrice from "@/components/PromoPrice";
 import DzenGrid from "@/components/sections/DzenGrid";
 import Location from "@/components/sections/Location";
 import Services from "@/components/sections/Services";
 import Team from "@/components/sections/Team";
 import { projects } from "@/lib/projects";
-import { designPricePerM2 } from "@/lib/content";
 import { site } from "@/lib/site";
 
 export default function Home() {
   return (
     <>
       <section className="hero">
-        <span className="hero__mark" aria-hidden>интерьер.</span>
         <div className="wrap hero__grid">
           <div className="hero__text">
-            <h1 className="eyebrow">Дизайн-проект квартиры в Москве</h1>
-            <p className="h-display hero__title">
-              <span><i>Интерьеры,</i></span>
-              <span><i>в которых</i></span>
-              <span><i><em>тихо и тепло</em></i></span>
-            </p>
+            <span className="eyebrow">Студия дизайна интерьеров · Москва</span>
+            <h1 className="hero__h1">Дизайн-проект квартиры в&nbsp;Москве</h1>
             <p className="hero__lead">
-              Планировка, 3D-визуализация каждой комнаты и рабочие чертежи, по которым строители работают без догадок.
+              Планировка, 3D-визуализация каждой комнаты и рабочие чертежи. Ведём проект до готового интерьера:
+              комплектация и авторский надзор.
             </p>
-            <p className="hero__price"><b>от {designPricePerM2.toLocaleString("ru-RU")} ₽</b> за м²</p>
+            <PromoPrice />
             <div className="hero__actions">
               <a href="#calc-section" className="btn btn--solid">Бесплатная консультация дизайнера <span className="arr">→</span></a>
               <Link href="/projects" className="btn">Смотреть работы</Link>
@@ -72,9 +67,7 @@ export default function Home() {
         <div className="more"><Link href="/studio" className="btn">О студии <span className="arr">→</span></Link></div>
       </Team>
 
-      <Gifts />
-
-      <GiftBanner />
+      <NewYearOffer />
 
       <Services>
         <div className="more"><Link href="/services" className="btn">Услуги и этапы работы <span className="arr">→</span></Link></div>

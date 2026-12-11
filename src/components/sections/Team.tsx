@@ -1,3 +1,4 @@
+import { site } from "@/lib/site";
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
 
@@ -27,6 +28,7 @@ export default function Team({ children, compact = false }: { children?: React.R
             <div className="facts">
               <div><b>10+</b><span>лет на рынке</span></div>
               <div><b>110+</b><span>проектов</span></div>
+              <a href={`https://yandex.ru/maps/org/dizayn_i_remont_msk/${site.yandexOrgId}/reviews/`} target="_blank" rel="noopener noreferrer"><b>5,0 ★</b><span>на Яндекс Картах</span></a>
             </div>
             {children}
           </Reveal>
