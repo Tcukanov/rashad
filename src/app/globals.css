@@ -647,3 +647,6 @@ body { font-size: 16.5px; letter-spacing: -0.005em; }
 .quiz__ico { flex: none; color: var(--sand); transition: color 0.3s; }
 .quiz__opt:hover .quiz__ico, .quiz__opt[aria-pressed="true"] .quiz__ico { color: var(--linen); }
 .quiz__opt:hover, .quiz__opt[aria-pressed="true"] { background: rgba(230, 217, 195, 0.05); }
+/* на телефоне — короткие версии длинных фраз */
+.only-narrow { display: none; }
+@media (max-width: 600px) { .only-wide { display: none; } .only-narrow { display: inline; white-space: nowrap; } }

@@ -23,8 +23,11 @@ export default function Home() {
           <div className="hero__text">
             <h1 className="hero__h1">Дизайн-проект квартиры в&nbsp;Москве</h1>
             <p className="hero__lead">
-              Планировка, 3D-визуализация каждой комнаты и рабочие чертежи. Ведём проект до готового интерьера:
-              комплектация и авторский надзор.
+              <span className="only-wide">
+                Планировка, 3D-визуализация каждой комнаты и рабочие чертежи. Ведём проект до готового интерьера:
+                комплектация и авторский надзор.
+              </span>
+              <span className="only-narrow">Планировка, 3D и рабочие чертежи</span>
             </p>
             <PromoPrice />
             <div className="hero__actions">
