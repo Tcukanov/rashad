@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ymGoal } from "@/lib/metrika";
+import { readYclid } from "@/lib/yclid";
 import { site } from "@/lib/site";
 import { getGift, giftLabel, type Gift } from "@/lib/gifts";
 
@@ -53,6 +54,7 @@ export default function LeadForm() {
           company: fd.get("company"), // honeypot
           service,
           gift: gift ? giftLabel(gift) : "",
+          yclid: readYclid(),
           consent,
         }),
       });

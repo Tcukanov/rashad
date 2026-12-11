@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { goalForLink, ymGoal } from "@/lib/metrika";
+import { rememberYclid } from "@/lib/yclid";
 
 const KEY = "elmio-cookie-consent"; // "all" | "necessary"
 
@@ -72,6 +73,11 @@ export default function CookieBanner({ metrikaId }: { metrikaId: string }) {
     const ym = (window as unknown as { ym?: (...a: unknown[]) => void }).ym;
     ym?.(Number(metrikaId), "hit", window.location.href, { referer: window.location.origin + prev });
   }, [pathname, metrikaId]);
+  // Номер рекламного клика из Директа — для офлайн-конверсий (см. lib/yclid.ts).
+  useEffect(() => {
+    rememberYclid();
+  }, [pathname]);
+
   // Цели: клик по телефону, почте, Telegram — где бы ни была ссылка.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {

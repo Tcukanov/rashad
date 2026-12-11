@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Политика использов�
 
 export default function Cookies() {
   return (
-    <LegalPage title="Политика использования cookie" updated="08.10.2026">
+    <LegalPage title="Политика использования cookie" updated="11.12.2026">
       <p>
         Cookie — небольшие файлы, которые сайт сохраняет в браузере. Вместе с IP-адресом и сведениями
         о браузере они могут относиться к персональным данным, поэтому аналитические cookie мы используем
@@ -22,6 +22,12 @@ export default function Cookies() {
             <td>Необходимые</td>
             <td>Запоминает ваш выбор в баннере cookie</td>
             <td>До очистки браузера</td>
+          </tr>
+          <tr>
+            <td>yclid (localStorage)</td>
+            <td>Необходимые для учёта заявок</td>
+            <td>Номер перехода по рекламе в Яндекс Директе. Хранится только в вашем браузере и передаётся на сервер лишь вместе с заявкой</td>
+            <td>30 дней</td>
           </tr>
           <tr>
             <td>_ym_uid, _ym_d, _ym_isad и др.</td>

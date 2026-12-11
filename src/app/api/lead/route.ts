@@ -12,7 +12,7 @@ import { site } from "@/lib/site";
 
 export const runtime = "nodejs";
 
-const CONSENT_VERSION = "consent-2026-10-08";
+const CONSENT_VERSION = "consent-2026-12-11";
 const DATA_DIR = process.env.LEADS_DIR ?? (process.env.VERCEL ? "/tmp/leads" : path.join(process.cwd(), "data"));
 
 const hits = new Map<string, number[]>();
@@ -56,6 +56,7 @@ export async function POST(req: Request) {
     phone,
     service: clean(body.service, 60),
     gift: clean(body.gift, 80),
+    yclid: /^\d{1,30}$/.test(String(body.yclid ?? "")) ? String(body.yclid) : "",
     area: clean(body.area, 6),
     message: clean(body.message, 1500),
     consent: { given: true, version: CONSENT_VERSION, ip, userAgent: clean(req.headers.get("user-agent"), 300) },
