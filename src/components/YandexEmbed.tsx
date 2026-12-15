@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useConsentAll } from "./CookieBanner";
 
-// Виджеты Яндекса ставят свои cookie: показываем сразу, а тем, кто выбрал «Только необходимые», — по клику.
+// Виджеты Яндекса ставят свои cookie: показываем сразу, а тем, кто нажал «Отказаться», — по клику.
 export default function YandexEmbed({ src, title, label, className = "" }: { src: string; title: string; label: string; className?: string }) {
   const consent = useConsentAll();
   const [shown, setShown] = useState(false);

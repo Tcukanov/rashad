@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { goalForLink, ymGoal } from "@/lib/metrika";
 import { rememberYclid } from "@/lib/yclid";
 
@@ -37,7 +37,7 @@ function subscribe(cb: () => void) {
   };
 }
 
-// Виджеты Яндекса (карта, отзывы) грузятся сразу; не грузятся, только если посетитель выбрал «Только необходимые».
+// Виджеты Яндекса (карта, отзывы) грузятся сразу; не грузятся, только если посетитель нажал «Отказаться».
 export function useConsentAll() {
   const allowed = () => {
     try { return localStorage.getItem(KEY) !== "necessary"; } catch { return true; }
@@ -45,22 +45,23 @@ export function useConsentAll() {
   return useSyncExternalStore(subscribe, allowed, () => false);
 }
 
-// Яндекс Метрика подключается ТОЛЬКО после согласия на аналитические cookie.
+// Яндекс Метрика подключается сразу и отключается, если посетитель нажал «Отказаться».
 export default function CookieBanner({ metrikaId }: { metrikaId: string }) {
+  const analyticsAllowed = useConsentAll();
   // "pending" на сервере: баннер не рендерится до гидрации
   const choice = useSyncExternalStore<Choice | "pending">(subscribe, read, () => "pending");
-  const [accepted, setAccepted] = useState<Choice>(null);
 
   const save = (c: Exclude<Choice, null>) => {
     try {
       localStorage.setItem(KEY, c);
       sessionStorage.removeItem(KEY + ":reopen");
     } catch {}
-    setAccepted(c);
+    // Метрика уже загружена — после отказа она перестаёт отправлять данные.
+    if (metrikaId) {
+      (window as unknown as Record<string, unknown>)["disableYaCounter" + Number(metrikaId)] = c === "necessary";
+    }
     window.dispatchEvent(new Event(EVT));
   };
-
-  const effective = choice === "pending" ? null : choice ?? accepted;
 
   // Переходы внутри сайта идут без перезагрузки — сообщаем Метрике о каждой новой странице.
   // Первый просмотр Метрика засчитывает сама при init.
@@ -90,7 +91,7 @@ export default function CookieBanner({ metrikaId }: { metrikaId: string }) {
   }, []);
 
   const metrika =
-    (effective === "all" || choice === "all") && metrikaId ? (
+    analyticsAllowed && metrikaId ? (
       <Script id="ym-init" strategy="afterInteractive">{`
         (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
         m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
@@ -102,16 +103,19 @@ export default function CookieBanner({ metrikaId }: { metrikaId: string }) {
   if (choice !== null) return metrika;
 
   return (
+    <>
+    {metrika}
     <div className="cookie" role="dialog" aria-live="polite" aria-label="Использование cookie">
       <p>
-        Мы используем обязательные cookie для работы сайта. С вашего согласия также подключим
-        Яндекс&nbsp;Метрику с Вебвизором, чтобы понимать, какие разделы полезны и где сайт неудобен. Подробнее в{" "}
+        Сайт использует cookie и Яндекс&nbsp;Метрику, чтобы понимать, какие разделы полезны и где сайт
+        неудобен. Вы можете отказаться от аналитики. Подробнее в{" "}
         <Link href="/cookies">политике cookie</Link>.
       </p>
       <div className="cookie__btns">
-        <button className="btn" onClick={() => save("necessary")}>Только нужные</button>
-        <button className="btn btn--solid" onClick={() => save("all")}>Принять все</button>
+        <button className="btn" onClick={() => save("necessary")}>Отказаться</button>
+        <button className="btn btn--solid" onClick={() => save("all")}>Понятно</button>
       </div>
     </div>
+    </>
   );
 }
