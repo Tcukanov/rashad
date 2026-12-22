@@ -17,7 +17,7 @@ export default function Press() {
           </p>
         </Reveal>
         <Reveal delay={120}>
-          <PressVideo src="/press/perviy-kanal.mp4" poster="/press/perviy-kanal-cover.webp" label="сюжет Первого канала, 1 минута 22 секунды" />
+          <PressVideo src="/press/perviy-kanal.mp4" poster="/press/perviy-kanal-oblozhka.webp" label="сюжет Первого канала, 1 минута 22 секунды" />
         </Reveal>
       </div>
     </section>
