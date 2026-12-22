@@ -5,6 +5,8 @@ import { promo, promoActive } from "@/lib/promo";
 import { ymGoal } from "@/lib/metrika";
 
 const fmt = (n: number) => n.toLocaleString("ru-RU");
+// Скидка считается от цен в lib/promo.ts, округляем вниз, чтобы не обещать лишнего.
+const discount = Math.floor((1 - promo.price / promo.oldPrice) * 100);
 
 function left(ms: number) {
   const s = Math.max(0, Math.floor(ms / 1000));
@@ -29,12 +31,12 @@ export default function NewYearOffer() {
       <div className="wrap offer__in">
         <div>
           <span className="eyebrow">Новогоднее предложение</span>
-          <h2 className="h-section">Дизайн-проект за <em>полцены</em></h2>
+          <h2 className="h-section">Дизайн-проект <em>со&nbsp;скидкой&nbsp;{discount}%</em></h2>
           <p className="offer__price">
             <b>{fmt(promo.price)} ₽</b> <s>{fmt(promo.oldPrice)} ₽</s> <span>за м²</span>
           </p>
           <p className="offer__text">
-            Планировка, 3D-визуализация каждой комнаты и рабочие чертежи — тот же состав проекта, вдвое дешевле.
+            Планировка, 3D-визуализация каждой комнаты и рабочие чертежи — тот же состав проекта, на {fmt(promo.oldPrice - promo.price)} ₽ за м² дешевле.
           </p>
           <a href="#calc-section" className="btn btn--solid" onClick={() => ymGoal("gift_cta", { offer: "ny" })}>
             Записаться на бесплатную консультацию <span className="arr">→</span>
