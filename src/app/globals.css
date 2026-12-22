@@ -651,8 +651,11 @@ body { font-size: 16.5px; letter-spacing: -0.005em; }
 .only-narrow { display: none; }
 @media (max-width: 600px) { .only-wide { display: none; } .only-narrow { display: inline; white-space: nowrap; } }
 
-/* сюжет на Первом канале: видео целиком помещается на экран под шапкой */
-.press { max-width: max(320px, calc((100svh - 150px) * 16 / 9)); margin: 0 auto; }
+/* сюжет на Первом канале: текст слева, видео справа */
+.press { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+.press .h-section { margin: 24px 0 20px; }
+.press__text { color: var(--sand); max-width: 440px; }
+@media (max-width: 900px) { .press { grid-template-columns: minmax(0, 1fr); } }
 .press__video { position: relative; aspect-ratio: 16 / 9; background: var(--night); overflow: hidden; }
 .press__video video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .press__play { position: absolute; inset: 0; width: 100%; display: grid; place-items: center; background: rgba(20, 17, 14, 0.22); transition: background 0.4s var(--ease); }

@@ -7,19 +7,17 @@ const fullUrl =
 export default function Press() {
   return (
     <section className="section section--umber" id="press">
-      <div className="wrap">
-        <Reveal className="section__head">
-          <div>
-            <span className="eyebrow">О нас в эфире</span>
-            <h2 className="h-section">Мы на <em>Первом канале</em></h2>
-          </div>
-          <p>Программа «Доброе утро. Суббота», 5&nbsp;декабря 2026&nbsp;года. Сюжет о том, как навести порядок в детской перед Новым годом.</p>
-        </Reveal>
-        <Reveal className="press">
-          <PressVideo src="/press/perviy-kanal.mp4" poster="/press/perviy-kanal.webp" label="сюжет Первого канала, 1 минута 22 секунды" />
+      <div className="wrap press">
+        <Reveal>
+          <span className="eyebrow">О нас в эфире</span>
+          <h2 className="h-section">Мы на <em>Первом канале</em></h2>
+          <p className="press__text">Программа «Доброе утро. Суббота», 5&nbsp;декабря 2026&nbsp;года. Сюжет о том, как навести порядок в детской перед Новым годом.</p>
           <p className="press__credit">
             Видео: Первый канал. <a href={fullUrl} target="_blank" rel="noopener noreferrer">Весь выпуск на 1tv.ru</a>
           </p>
+        </Reveal>
+        <Reveal delay={120}>
+          <PressVideo src="/press/perviy-kanal.mp4" poster="/press/perviy-kanal.webp" label="сюжет Первого канала, 1 минута 22 секунды" />
         </Reveal>
       </div>
     </section>
