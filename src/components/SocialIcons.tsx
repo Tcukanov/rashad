@@ -15,15 +15,10 @@ const icons = {
     // круг с вырезанным бумажным самолётиком (evenodd)
     path: "M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.56 7.17-1.97 9.28c-.15.66-.54.82-1.09.51l-3-2.21-1.45 1.39c-.16.16-.3.3-.6.3l.21-3.05 5.56-5.02c.24-.21-.05-.33-.38-.12l-6.87 4.33-2.96-.92c-.64-.2-.66-.64.13-.95l11.57-4.46c.54-.2 1.01.13.85.92z",
   },
-  youtube: {
-    label: "YouTube",
-    // кнопка с вырезанным треугольником (evenodd)
-    path: "M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z",
-  },
 } as const;
 
 type Key = keyof typeof icons;
-const order: Key[] = ["vk", "telegram", "dzen", "youtube"];
+const order: Key[] = ["vk", "telegram", "dzen"];
 
 export default function SocialIcons({ className = "", tabIndex }: { className?: string; tabIndex?: number }) {
   return (

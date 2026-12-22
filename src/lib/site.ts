@@ -26,7 +26,6 @@ export const site = {
   socials: {
     vk: "https://vk.ru/elmiodesigncom",
     dzen: "https://dzen.ru/design_remont_msk",
-    youtube: "https://www.youtube.com/@elmiodesign",
     telegram: "https://t.me/designremontmsk",
   },
 
