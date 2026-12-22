@@ -650,3 +650,15 @@ body { font-size: 16.5px; letter-spacing: -0.005em; }
 /* на телефоне — короткие версии длинных фраз */
 .only-narrow { display: none; }
 @media (max-width: 600px) { .only-wide { display: none; } .only-narrow { display: inline; white-space: nowrap; } }
+
+/* сюжет на Первом канале: видео целиком помещается на экран под шапкой */
+.press { max-width: max(320px, calc((100svh - 150px) * 16 / 9)); margin: 0 auto; }
+.press__video { position: relative; aspect-ratio: 16 / 9; background: var(--night); overflow: hidden; }
+.press__video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.press__play { position: absolute; inset: 0; width: 100%; display: grid; place-items: center; background: rgba(20, 17, 14, 0.22); transition: background 0.4s var(--ease); }
+.press__play:hover { background: rgba(20, 17, 14, 0.08); }
+.press__play:focus-visible { outline-offset: -6px; }
+.press__play span { display: grid; place-items: center; width: clamp(64px, 7vw, 96px); aspect-ratio: 1; border-radius: 50%; padding-left: 4px; background: var(--brass); color: #1A1714; transition: transform 0.4s var(--ease); }
+.press__play:hover span { transform: scale(1.06); }
+.press__credit { margin-top: 16px; font-size: 14px; color: var(--sand); }
+.press__credit a { color: var(--linen); text-decoration: underline; text-underline-offset: 3px; }

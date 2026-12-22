@@ -8,6 +8,7 @@ import NewYearOffer from "@/components/sections/NewYearOffer";
 import PromoPrice from "@/components/PromoPrice";
 import DzenGrid from "@/components/sections/DzenGrid";
 import Location from "@/components/sections/Location";
+import Press from "@/components/sections/Press";
 import Services from "@/components/sections/Services";
 import Team from "@/components/sections/Team";
 import { projects } from "@/lib/projects";
@@ -64,6 +65,8 @@ export default function Home() {
       <Team compact>
         <div className="more"><Link href="/studio" className="btn">О студии <span className="arr">→</span></Link></div>
       </Team>
+
+      <Press />
 
       <NewYearOffer />
 
