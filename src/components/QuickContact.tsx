@@ -5,6 +5,10 @@ import { useId, useState } from "react";
 import { ymGoal } from "@/lib/metrika";
 import { site } from "@/lib/site";
 import { readYclid } from "@/lib/yclid";
+import { icons } from "./SocialIcons";
+
+// Знак MAX с официального сайта max.ru, одним цветом.
+const maxIcon = "M50.76 0c27.53 0 49.12 22.34 49.12 49.89S77.61 99.23 51.02 99.23c-9.43 0-14.01-1.33-21.37-6.54-.5-.36-1.2-.26-1.63.19-5.66 6.04-20.17 10.28-20.83 2.03C7.19 80.53 0 71.18 0 49.61 0 21.3 23.22 0 50.76 0m.77 24.55c-13.07-.68-23.26 8.39-25.51 22.58-1.86 11.75 1.44 26.07 4.26 26.8 1.2.3 4.08-1.9 6.18-3.88.4-.37.99-.44 1.45-.15 3.27 2 6.97 3.5 11.05 3.71 13.42.7 25.3-9.8 26-23.21.71-13.42-10.01-25.14-23.43-25.85";
 
 async function send(body: unknown) {
   // Хостинг иногда не принимает соединение: повторяем запрос при сетевой ошибке.
@@ -32,8 +36,8 @@ export default function QuickContact({ source, message, service = "Дизайн-
   const [state, setState] = useState<"idle" | "sending" | "ok" | "err">("idle");
   const [err, setErr] = useState("");
   const chats = [
-    { label: "MAX", href: site.chats.max as string },
-    { label: "Telegram", href: site.chats.telegram as string },
+    { label: "MAX", href: site.chats.max as string, box: 100, path: maxIcon },
+    { label: "Telegram", href: site.chats.telegram as string, box: 24, path: icons.telegram.path },
   ].filter((c) => c.href);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -73,7 +77,10 @@ export default function QuickContact({ source, message, service = "Дизайн-
         <>
           <div className="quick__chats">
             {chats.map((c) => (
-              <a key={c.label} className="btn btn--solid" href={c.href} target="_blank" rel="noopener noreferrer">{c.label}</a>
+              <a key={c.label} className="btn btn--solid" href={c.href} target="_blank" rel="noopener noreferrer">
+                <svg viewBox={`0 0 ${c.box} ${c.box}`} width="22" height="22" aria-hidden><path fill="currentColor" fillRule="evenodd" d={c.path} /></svg>
+                {c.label}
+              </a>
             ))}
           </div>
           <p className="quick__or">или оставьте телефон, мы перезвоним</p>

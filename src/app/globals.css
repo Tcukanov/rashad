@@ -668,7 +668,8 @@ body { font-size: 16.5px; letter-spacing: -0.005em; }
 /* Быстрая связь: окно и последний шаг квиза */
 .quick { display: grid; gap: 22px; }
 .quick__chats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
-.quick__chats .btn { justify-content: center; text-align: center; }
+.quick__chats .btn { justify-content: center; gap: 10px; }
+.quick__chats svg { flex: none; }
 .quick__or { font-size: 15px; color: var(--sand); }
 .popup { margin: auto; padding: 0; border: 1px solid var(--line); background: var(--paper); color: var(--linen); width: min(480px, calc(100% - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; }
 .popup::backdrop { background: rgba(18, 16, 14, 0.8); }
