@@ -31,7 +31,7 @@ export const site = {
 
   // Личные чаты для кнопок «MAX» и «Telegram» (не канал: в канал написать нельзя). Пустая строка — кнопки нет.
   chats: {
-    max: "",
+    max: "https://max.ru/u/f9LHodD0cOIMocSk_TB8DtB6U4N5dKVIRVr5Zyp1AW6f5xVQBzpTs2OHp0c",
     telegram: "",
   },
 
