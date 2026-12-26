@@ -29,10 +29,10 @@ export const site = {
     telegram: "https://t.me/designremontmsk",
   },
 
-  // Личные чаты для кнопок «MAX» и «Telegram» (не канал: в канал написать нельзя). Пустая строка — кнопки нет.
+  // Кнопки «MAX» и «Telegram» в окне консультации. Telegram — канал студии (выбор владельца). Пустая строка — кнопки нет.
   chats: {
     max: "https://max.ru/u/f9LHodD0cOIMocSk_TB8DtB6U4N5dKVIRVr5Zyp1AW6f5xVQBzpTs2OHp0c",
-    telegram: "",
+    telegram: "https://t.me/designremontmsk",
   },
 
   // Оператор персональных данных и исполнитель услуг
