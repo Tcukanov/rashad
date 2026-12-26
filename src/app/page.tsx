@@ -32,7 +32,7 @@ export default function Home() {
             </p>
             <PromoPrice />
             <div className="hero__actions">
-              <a href="#calc-section" className="btn btn--solid">Бесплатная консультация дизайнера <span className="arr">→</span></a>
+              <a href="#calc-section" data-contact className="btn btn--solid">Бесплатная консультация дизайнера <span className="arr">→</span></a>
               <Link href="/projects" className="btn">Смотреть работы</Link>
             </div>
           </div>

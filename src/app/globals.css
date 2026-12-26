@@ -664,3 +664,16 @@ body { font-size: 16.5px; letter-spacing: -0.005em; }
 .press__play:hover span { transform: scale(1.06); }
 .press__credit { margin-top: 16px; font-size: 14px; color: var(--sand); }
 .press__credit a { color: var(--linen); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Быстрая связь: окно и последний шаг квиза */
+.quick { display: grid; gap: 22px; }
+.quick__chats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.quick__chats .btn { justify-content: center; text-align: center; }
+.quick__or { font-size: 15px; color: var(--sand); }
+.popup { margin: auto; padding: 0; border: 1px solid var(--line); background: var(--paper); color: var(--linen); width: min(480px, calc(100% - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; }
+.popup::backdrop { background: rgba(18, 16, 14, 0.8); }
+.popup__in { position: relative; display: grid; gap: 24px; padding: clamp(24px, 6vw, 40px); }
+.popup__in .quiz__q { padding-right: 40px; }
+.popup__close { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; font-size: 28px; line-height: 1; color: var(--sand); }
+.popup__close:hover { color: var(--linen); }
+body:has(.popup[open]) { overflow: hidden; }

@@ -38,7 +38,7 @@ export default function NewYearOffer() {
           <p className="offer__text">
             Планировка, 3D-визуализация каждой комнаты и рабочие чертежи — тот же состав проекта, на {fmt(promo.oldPrice - promo.price)} ₽ за м² дешевле.
           </p>
-          <a href="#calc-section" className="btn btn--solid" onClick={() => ymGoal("gift_cta", { offer: "ny" })}>
+          <a href="#calc-section" data-contact className="btn btn--solid" onClick={() => ymGoal("gift_cta", { offer: "ny" })}>
             Записаться на бесплатную консультацию <span className="arr">→</span>
           </a>
           <p className="offer__terms">{promo.terms}</p>

@@ -50,8 +50,9 @@ $digits = preg_replace('/\D/', '', $phone);
 if (($body['consent'] ?? null) !== true) {
   reply(400, ['error' => 'Без согласия на обработку персональных данных мы не можем принять заявку.']);
 }
-if (mb_strlen($name) < 2 || strlen($digits) < 10 || strlen($digits) > 15) {
-  reply(400, ['error' => 'Проверьте имя и номер телефона.']);
+// Имя необязательно: в быстрой форме только телефон.
+if (strlen($digits) < 10 || strlen($digits) > 15) {
+  reply(400, ['error' => 'Проверьте номер телефона.']);
 }
 
 $lead = [
@@ -72,7 +73,7 @@ $mailed = false;
 if (LEADS_TO !== '') {
   $host = preg_replace('/[^a-z0-9.\-]/i', '', $_SERVER['HTTP_HOST'] ?? 'localhost');
   $text = implode("\n", [
-    "Имя: {$lead['name']}",
+    'Имя: ' . ($lead['name'] ?: '—'),
     "Телефон: {$lead['phone']}",
     "Услуга: {$lead['service']}",
     'Подарок: ' . ($lead['gift'] ?: '—'),

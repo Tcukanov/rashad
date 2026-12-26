@@ -46,8 +46,9 @@ export async function POST(req: Request) {
   if (body.consent !== true) {
     return Response.json({ error: "Без согласия на обработку персональных данных мы не можем принять заявку." }, { status: 400 });
   }
-  if (name.length < 2 || digits.length < 10 || digits.length > 15) {
-    return Response.json({ error: "Проверьте имя и номер телефона." }, { status: 400 });
+  // Имя необязательно: в быстрой форме только телефон.
+  if (digits.length < 10 || digits.length > 15) {
+    return Response.json({ error: "Проверьте номер телефона." }, { status: 400 });
   }
 
   const lead = {
@@ -87,7 +88,7 @@ export async function POST(req: Request) {
         to: LEADS_TO || SMTP_USER,
         subject: `Новая заявка: ${lead.service || "консультация"}`,
         text: [
-          `Имя: ${lead.name}`,
+          `Имя: ${lead.name || "—"}`,
           `Телефон: ${lead.phone}`,
           `Услуга: ${lead.service}`,
           `Подарок: ${lead.gift || "—"}`,
